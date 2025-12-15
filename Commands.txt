@@ -1,0 +1,12 @@
+ls - lists
+cd -current directory
+touch, nano, vi -> for creation of the file in the folder
+#1 Configuration
+git config --global user.name  // to set username
+git config --global user.email // to set useremail
+// optional config 
+git config --global init.defaultBranch main // setting branch as main
+git config --global alias.st status  //shortform 
+git config --global core.editor "code --wait" // making vs code as code editor by default
+git config --global unset code.editor // to unset the value 
+
