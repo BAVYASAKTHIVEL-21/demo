@@ -28,3 +28,8 @@ git commit -a -m "msg" // skip staging commit directly if its staged once before
 git commit // opens terminal msg box for writing multiline msg
 git commit --amend --no-edit// to update the last commit with the existing message
 git commit --no-edit // using the existing msg 
+git log --oneline //provide the short Summary
+git log --stat //provides the details of the commit with ++ __ insertions , deletions 
+
+
+

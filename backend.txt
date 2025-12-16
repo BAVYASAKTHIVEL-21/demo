@@ -1,0 +1,189 @@
+Git Internals & Staging — Short Notes
+1️⃣ Staging Area (Index)
+
+The staging area is like a waiting room for changes before committing.
+
+When you run:
+
+git add --all
+git add -A
+git add <file>
+
+
+Git stages changes from the working directory into the index.
+
+What happens internally during staging
+
+Git reads the file content
+
+Converts the content into a hash
+
+Creates a blob object
+
+Stores the blob inside:
+
+.git/objects/
+
+
+Updates:
+
+.git/index
+
+
+which temporarily points:
+
+filename → blob hash
+
+
+✅ If staging changes again:
+
+.git/index is updated
+
+Old blob objects are NOT deleted
+
+Objects remain immutable in .git/objects
+
+2️⃣ Hashing in Git (SHA)
+
+Git uses Secure Hash Algorithms (SHA) to uniquely identify content.
+
+Types of SHA used in Git
+Algorithm	Length	Status
+SHA-1	40 hex characters (160 bits)	Older, widely used
+SHA-256	64 hex characters (256 bits)	Newer, more secure
+Key points
+
+SHA-1 has theoretical collision risk
+
+SHA-256 is more secure
+
+Most existing repositories still use SHA-1
+
+Git supports SHA-256 in modern versions
+
+3️⃣ Git Objects (Core Concept)
+
+Git is fast and reliable because it uses content-addressable objects.
+
+There are three main types of objects:
+🔹 1) Blob Object
+
+Stores only file content
+
+No filename
+
+No path
+
+Created during staging (git add)
+
+Identified by SHA hash
+
+Example:
+
+Blob A → "file content"
+
+
+👉 Same content = same blob (deduplication)
+
+🔹 2) Tree Object
+
+Represents directory structure
+
+Maps:
+
+filename → blob hash
+
+
+Can also point to other tree objects (folders)
+
+Example:
+
+Tree
+ ├── file1.txt → blob A
+ ├── file2.txt → blob B
+ └── src/ → tree C
+
+
+⚠️ Important correction:
+
+Tree object is NOT a filename
+
+Tree stores file names + blob references
+
+🔹 3) Commit Object
+
+Represents a snapshot of the repository
+
+Stores:
+
+Tree hash
+
+Parent commit hash
+
+Author
+
+Date
+
+Commit message
+
+Structure:
+
+Commit → Tree → Blobs
+
+4️⃣ When are objects created?
+During staging (git add)
+
+✅ Blob objects are created
+❌ Tree object is NOT created
+❌ Commit object is NOT created
+
+During commit (git commit)
+
+✅ Tree object is created (from index)
+✅ Commit object is created
+❌ Blob objects are NOT recreated (reused if unchanged)
+
+5️⃣ Why blobs help Git
+
+Prevent duplicate storage
+
+Same content stored once
+
+Different filenames can point to the same blob
+
+Makes Git fast and storage-efficient
+
+6️⃣ .git Folder Overview
+File/Folder	Purpose
+objects/	Stores blobs, trees, commits
+index	Staging area (current state only)
+refs/	Branch pointers
+HEAD	Points to current branch
+logs/	History of HEAD & branches
+config	Repository configuration
+hooks/	Scripts for checks (pre-commit, etc.)
+7️⃣ Staging & Unstaging Commands
+Staging
+git add --all
+git add -A
+git add sample.txt
+
+Unstaging (changes NOT lost)
+git restore --staged sample.txt
+git reset HEAD sample.txt
+
+🔑 Golden Rules (MEMORIZE)
+
+Blobs are created during git add
+
+Trees and commits are created only during git commit
+
+Objects are immutable (never overwritten)
+
+Commit = snapshot of entire repository
+
+Branches are pointers to commits
+
+🎯 One-Line Summary
+
+👉 Git stages changes using blobs, freezes structure using trees at commit time, and tracks history using commit objects identified by secure hashes.
