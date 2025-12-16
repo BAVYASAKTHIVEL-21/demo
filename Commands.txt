@@ -1,12 +1,28 @@
 ls - lists
 cd -current directory
 touch, nano, vi -> for creation of the file in the folder
+
 #1 Configuration
 git config --global user.name  // to set username
 git config --global user.email // to set useremail
+
 // optional config 
 git config --global init.defaultBranch main // setting branch as main
 git config --global alias.st status  //shortform 
 git config --global core.editor "code --wait" // making vs code as code editor by default
 git config --global unset code.editor // to unset the value 
 
+#2 Staging - Its like a waiting room where the new changes are saved
+git add --all // all files will be staged
+git add -A // same like above
+git add demo.html // stages a specific file 
+git restore --staged sample.txt //unstaging 
+git reset HEAD Commands.txt //unstaging 
+(how it works internally? 
+Working Directory  →  Staging Area (.git/index)  →  Commits (.git/objects)
+)
+
+#3 Commit
+git commit -m "msg" // -m for message 
+git commit -a -m "msg" // skip staging commit directly if its staged once before means
+git commit // opens terminal msg box for writing multiline msg
