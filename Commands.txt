@@ -59,6 +59,40 @@ git stash clear // deletes all the stashes
 git stash push -m "msg" // stashing with msg 
 git stash branch //creates the new branch with the lastest stash 
 git stash branch <branchname> stash@{0}
+git stash -p // to show the difference
+
+#history
+git log // shows the entire git history
+git log --oneline // shows in short hash format
+git diff // shows unstaged changes
+git diff --staged //shows staged changes
+git show <commit hash> // shows particular hash commits details 
+git diff <commit1><commit2> // shows the diff between 2 commits
+git log -a-author="ALice" // shows teh commit done by particular author 
+git log --since="2 weeks ago" //shows the commit happened in the two weeks
+git log --stat // show the details of the everycommit 
+git log --graph // it shows the graph of the branch and merge history 
+
+
+#help
+git help <command> // shows the options for teh specific command
+git <command> --help// same 
+git <command> -h // quick summary of options
+git help --all //list of all Commands
+git help -g // list guid and concepts // advanced
+
+#branch
+git branch abc // creating a new branch, if exists already throws error
+git checkout abc / git switch abc // switch to that branch, if not exists shows error
+git checkout -b abc //creates and switch to that branch
+git branch  // lists the branch 
+git branch -d abc // delete the branch
+git branch -m old branch new branch  // renaming the branch 
+
+
+
+
+
 
 
 
