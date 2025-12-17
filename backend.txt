@@ -187,3 +187,13 @@ Branches are pointers to commits
 🎯 One-Line Summary
 
 👉 Git stages changes using blobs, freezes structure using trees at commit time, and tracks history using commit objects identified by secure hashes.
+
+
+stashing //
+It will be created on top of the latest commit 
+stored in refs/
+just a temporary memory 
+can't be pushed to remote 
+used for immediate switching branch, doesnt want to affect our new modified code we can store it and use it later
+
+

@@ -31,5 +31,34 @@ git commit --no-edit // using the existing msg
 git log --oneline //provide the short Summary
 git log --stat //provides the details of the commit with ++ __ insertions , deletions 
 
+#4 Tagging 
+git tag <tagname> // lightweight tag
+git tag -a <tagname> -m "msg" // annotated tag which includes author time, 
+git tag <tagname> <specific commit>
+git tag // lists tags
+git show <tagname> // shows the version details
+git tag -d <tagname> //deletes the tag 
+git push origin --delete tag <tagname> // delete from the remote
+git push origin <tagname> // pushing to the remote
+git push --tags // pushing all the tags together
+git tag -f <tagname> <new commit hash> // to move tag to new hash
+git push --force origin <tagname>
+
+#Stash 
+
+git stash // stashing(saving) the staged/unstaged/tracked files
+git stash -u // for untracked files
+git stash show // shows the latest stashed with details
+git stash list // list the stash 
+git stash apply // applies the latest stash 
+git stash pop //applies latest slash and deletes that stash
+git stash drop // deletes the latest stash 
+git stash apply stash@{0} // specific stash order will be {0}->lates, {1}, {2}
+git stash drop stash@{1} // specific deletions
+git stash clear // deletes all the stashes
+git stash push -m "msg" // stashing with msg 
+git stash branch //creates the new branch with the lastest stash 
+git stash branch <branchname> stash@{0}
+
 
 
