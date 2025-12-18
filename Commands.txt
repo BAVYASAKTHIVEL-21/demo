@@ -89,6 +89,25 @@ git branch  // lists the branch
 git branch -d abc // delete the branch
 git branch -m old branch new branch  // renaming the branch 
 
+#merge
+git merge <branchname> // merge from the feature branch
+git merge --no-ff // non fast forward // where it shows the history of feature branch instead of linear history 
+git merge --squash // intsead of commiting all the changes one by one, changes are reflected but commit will be happened at last manually 
+git merge --abort // if the merge is making problamatic, we can abort it 
+
+git restore <file> // undo ing the changes
+git reset HEAD~ // undo the last commit 
+git rm --cached <file> // untracking 
+git pull == git fetch origin & git merge origin/main 
+git push --set-upstream origin/main // once set where it links to the remote repo by default, so i can use git push, git pull, instead of git push origin main/git pull origin main
+
+
+git pull // by default use the upstream branch
+git pull origin <branch name> // specifying the particular branch
+git fetch // pulls the latest change but wont merge it
+git merge // this merges the latest change, both commands should be performed
+
+
 
 
 
