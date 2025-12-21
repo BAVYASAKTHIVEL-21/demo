@@ -161,11 +161,41 @@ git lfs ls-files // listing the lfs files
 git lfs untrack "*.psd" // can be untracked, should be committed after that 
 
 GPG Key // GNU Privacy Guard //(GNU's Not Unix) -- where this key provides digital signature for our commit & verifies the code as well that we only commited it 
-gpg --full-generate-key
+gpg --full-generate-key//1234567890 passphrase 
 gpg --list-secret-keys --keyid-format=long 
 git config --global user.signingkey <> 
 git config --global commit.gpgSign true // to make the signin global automatically 
 git log --show-signature //shows the gpg signin
+
+git config --global user.signingkey 50EC4F8290B72DB6
+git config --global commit.gpgSign true
+
+cherrypick & patch 
+cherrypick // clips the commit and apply to diff branch in the same repo 
+patch // clips the changes as files and use among various repositories
+git cherry-pick abc1234 // particular commit 
+git cherry-pick abc1234 --edit // editing the commit msg 
+git cherry-pick abc1234 --no-commit // only changes are applied, 
+git cherry-pick abc1234 -x //to say where the commit came from 
+git cherry-pick --continue // if the conflicts comes, add it and say continue
+git cherry-pick --abort //if error persists abort it 
+git format-patch -1 abc123 // patch for only abc123 commit 
+git format-patch HEAD~3 //for the last 3 commit 
+git apply 0001-some-format-change.patch//move another repo and apply it 
+git am 0001-some-format-change.patch // to apply with author and message 
+git apply -R 0001-some-format-change.patch // reversing a patch 
+
+merge conflicts 
+git status
+git diff 
+git mergetool // visual tool to reolve the conflicts
+git chekout ours file.txt // to keep our changes 
+git checkout theirs file.txt // to keep their changes
+
+git CI/CD // where the pushed code is tested, built, deployed
+tools like github actions where in .github/workflows YAML configuration should be written for that
+ 
+
 
 
 
