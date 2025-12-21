@@ -107,6 +107,69 @@ git pull origin <branch name> // specifying the particular branch
 git fetch // pulls the latest change but wont merge it
 git merge // this merges the latest change, both commands should be performed
 
+git push origin 
+git push --force origin <feature branch> // forcing the push
+git push --force-with-lease origin <feature branch> // forcing the push in a safer way 
+git push --tags // pushing the tags 
+
+git revert HEAD // reverting the lastest commit -> it wont delete the commit, it undo the latest commit by comparing with the parent commit o it 
+git revert <commit>// specific commit 
+git revert HEAD~2// Behind the 2 head commit a->b->c-> means a it point
+git revert --no-edit //skip the commit msg
+git log --oneline // shows the history of commits 
+git revert --abort //aborting the rebort i.e if could not revert error comes means do that 
+git revert --continue //if could not apply error displays means try this 
+
+git reset --soft <commit> // points to the specif commit keep the changes of the latest commit  staged 
+git reset --mixed <commit>(default one) // points to the specif commit keep the changes of the latest commit  unstaged 
+git reset --hard <commit> // points to the specif commit but it undo the changes from the latest commit 
+git reset file //Unstage a file
+git reset HEAD^ -- <file> // HEAD^ parent head, it changes only that commit file 
+
+git rebase main // maintaining the linear history// adds the lastest commit on top of the remote branch commit but here the new feature branch commit hash changes
+git rebase -i HEAD~3 // where it can interactive with the last 3 commits in my local where we can change the message, orders
+git rebase --abort// aborting the rebase
+git rebase --continue //continues theh rebase
+git rebase --skip// it skips the specific commit where it deletes it, 
+
+git reflog // shows the history of  branch and head commits
+
+.gitignore // saying git not to track this file , where these are not necssary/ contains sensitive stuffs 
+.gitignore //create a folder in the root 
+temp/  // where back slash refers to ignore a folder
+* //matches any number of characters
+? //matches a single character
+[abc] //ignores the characters in the bracket
+[!abc] //skip the characters in the bracket 
+# //commented and blank lines are skipped 
+git config --global core.excludesfile ~/gitignore_global // can be configured globally 
+git rm --cached filt.txt // telling git to remove tracking for that file 
+
+.gitattributes // tells git how to handle specific file, its a folder like .gitignore 
+*.txt text eol=lf // says the .txt files end of line should line feeded format
+*.png binary // marks .png files as binary 
+*.psd filter=lfs diff=lfs merge=lfs -text // says the photoshopped files to use large file storage(lfs) where png or mp4 occupies more storage si it becomes more clumsy 
+so the actual files will be available in lfs where git produces the pointer to it, whie pushing two pushes happens one to repo, another to lfs server, 
+*.md diff=markdown //telling git to use separate tool to compare certain files
+git check-attr --all README.md // it shows what are the attributes are applied to this file 
+docs/* export-ignore // ignores the file during export like .zip file packaging which is created by git archive 
+
+git lfs // its like extension for git to store large files 
+git lfs install // initializing 
+git lfs track "*.psd" //track the specific files 
+git lfs ls-files // listing the lfs files
+git lfs untrack "*.psd" // can be untracked, should be committed after that 
+
+GPG Key // GNU Privacy Guard //(GNU's Not Unix) -- where this key provides digital signature for our commit & verifies the code as well that we only commited it 
+gpg --full-generate-key
+gpg --list-secret-keys --keyid-format=long 
+git config --global user.signingkey <> 
+git config --global commit.gpgSign true // to make the signin global automatically 
+git log --show-signature //shows the gpg signin
+
+
+
+
 
 
 
