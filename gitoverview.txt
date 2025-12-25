@@ -1,0 +1,5 @@
+ls -lists, 
+cd means navigating directory
+~ root 
+/ home directory 
+touch, vim, nano for creating a new file 

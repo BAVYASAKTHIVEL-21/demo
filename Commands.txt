@@ -10,7 +10,7 @@ git config --global user.email // to set useremail
 git config --global init.defaultBranch main // setting branch as main
 git config --global alias.st status  //shortform 
 git config --global core.editor "code --wait" // making vs code as code editor by default
-git config --global unset code.editor // to unset the value 
+git config --global --unset code.editor // to unset the value 
 
 #2 Staging - Its like a waiting room where the new changes are saved
 git add --all // all files will be staged
